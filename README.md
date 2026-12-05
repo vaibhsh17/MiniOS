@@ -66,6 +66,8 @@ The main purpose of an operating system is to make  a computer easier and safer 
 </div>
 A simplified view of How a computer system operates:
 
+<div align="center">
+
 ```
 +-----------------------------+
 |            User             |
@@ -93,6 +95,7 @@ A simplified view of How a computer system operates:
 | CPU | RAM | Disk | Devices  |
 +-----------------------------+
 ```
+</div>
 
 **Basic Working Process**
 - The user intracts with an application or command interface.
