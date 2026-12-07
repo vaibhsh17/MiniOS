@@ -14,12 +14,21 @@ def fcfs_schedule(processes):
     total_wt = 0
     total_tat = 0
 
+    gantt_chart = []
+
     for process in processes:
         name = process["name"]
         burst_time = process["burst_time"]
 
+        start_time = current_time
         waiting_time = current_time
         turnaround_time = waiting_time + burst_time
+
+        gantt_chart.append({
+            "name": name,
+            "start": start_time,
+            "end": start_time + burst_time
+        })
 
         print(
             f"{name}\t{burst_time}\t"
@@ -36,6 +45,21 @@ def fcfs_schedule(processes):
     print("----------------------------------------")
     print(f"Average Waiting Time: {total_wt / count:.2f} ms")
     print(f"Average Turnaround Time: {total_tat / count:.2f} ms")
+
+    # Gantt Chart
+    print("\n========== FCFS GANTT CHART ==========")
+
+    for item in gantt_chart:
+        print(f"| {item['name']} ", end="")
+
+    print("|")
+
+    print(gantt_chart[0]["start"], end="")
+
+    for item in gantt_chart:
+        print(f"\t{item['end']}", end="")
+
+    print("\n======================================")
 
 
 def round_robin_schedule(processes, quantum):
@@ -58,6 +82,7 @@ def round_robin_schedule(processes, quantum):
 
     completion_time = {}
     total_time = 0
+    gantt_chart = []
 
     while any(time > 0 for time in remaining_time.values()):
         for process in processes:
@@ -67,12 +92,17 @@ def round_robin_schedule(processes, quantum):
             if remaining_time[pid] <= 0:
                 continue
 
+            start_time = total_time
             run_time = min(quantum, remaining_time[pid])
-
-            print(f"{name} -> {run_time} ms")
 
             remaining_time[pid] -= run_time
             total_time += run_time
+
+            gantt_chart.append({
+                "name": name,
+                "start": start_time,
+                "end": total_time
+            })
 
             if remaining_time[pid] == 0:
                 completion_time[pid] = total_time
@@ -106,7 +136,20 @@ def round_robin_schedule(processes, quantum):
     print(f"Average Turnaround Time: {total_tat / count:.2f} ms")
     print(f"Total CPU Time: {total_time} ms")
 
+    # Gantt Chart
+    print("\n======= ROUND ROBIN GANTT CHART =======")
 
+    for item in gantt_chart:
+        print(f"| {item['name']} ", end="")
+
+    print("|")
+    print(gantt_chart[0]["start"], end="")
+
+    for item in gantt_chart:
+        print(f"\t{item['end']}", end="")
+
+    print("\n=======================================")
+    
 def priority_schedule(processes):
     if not processes:
         print("No processes available for scheduling.")
@@ -125,6 +168,8 @@ def priority_schedule(processes):
     total_wt = 0
     total_tat = 0
 
+    gantt_chart = []
+
     print("Process\tBurst\tPriority\tWaiting\tTurnaround")
     print("------------------------------------------------")
 
@@ -133,8 +178,16 @@ def priority_schedule(processes):
         burst_time = process["burst_time"]
         priority = process["priority"]
 
+        start_time = current_time
+
         waiting_time = current_time
         turnaround_time = waiting_time + burst_time
+
+        gantt_chart.append({
+            "name": name,
+            "start": start_time,
+            "end": start_time + burst_time
+        })
 
         print(
             f"{name}\t{burst_time}\t{priority}\t\t"
@@ -148,9 +201,27 @@ def priority_schedule(processes):
     count = len(sorted_processes)
 
     print("------------------------------------------------")
-    print(f"Average Waiting Time: {total_wt / count:2f} ms")
-    print(f"Average Turnaround Time: {total_tat / count:2f} ms")
+    print(f"Average Waiting Time: {total_wt / count:.2f} ms")
+    print(f"Average Turnaround Time: {total_tat / count:.2f} ms")
     print(f"Total CPU Time: {current_time} ms")
+
+    # Gantt Chart
+    print("\n========== PRIORITY GANTT CHART ==========\n")
+
+    print("|", end=" ")
+
+    for item in gantt_chart:
+        print(f"{item['name']} |", end=" ")
+
+    print()
+
+    print("0", end="")
+
+    for item in gantt_chart:
+        print(f"{' ' * (len(item['name']) + 2)}{item['end']}", end="")
+
+    print("\n\n==========================================")
+
 
 def compare_scheduling(processes, quantom):
     if not processes:

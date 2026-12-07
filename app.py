@@ -49,6 +49,11 @@ def execute_command():
 
     output = StringIO()
 
+    running_processes = [
+        process for process in get_processes()
+        if process.get("status") == "Running"
+    ]
+
     if command == "help":
         result = (
             "Available commands:\n"
@@ -114,7 +119,7 @@ def execute_command():
         processes = get_processes()
 
         with redirect_stdout(output):
-            fcfs_schedule(processes)
+            fcfs_schedule(running_processes)
 
         result = output.getvalue()
 
@@ -124,7 +129,7 @@ def execute_command():
         else:
             try:
                 quantom = int(parts[1])
-                processes = get_processes()
+                processes = running_processes
 
                 with redirect_stdout(output):
                     round_robin_schedule(processes, quantom)
@@ -135,10 +140,8 @@ def execute_command():
                 result = "Quantom must be a number."
 
     elif command == "priority":
-        processes = get_processes()
-
         with redirect_stdout(output):
-            priority_schedule(processes)
+            priority_schedule(running_processes)
 
         result = output.getvalue()
 
@@ -258,7 +261,7 @@ def execute_command():
                 quantum = int(parts[1])
 
                 with redirect_stdout(output):
-                    compare_scheduling(get_processes(), quantum)
+                    compare_scheduling(running_processes, quantum)
 
                 result = output.getvalue()
 
