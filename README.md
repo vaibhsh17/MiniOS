@@ -328,6 +328,7 @@ help
 
 ## 💾 Persistence
 </div>
+
 - MiniOS stores selected information in JSON files.
    - users.json — user account data.
    - file_permissions.json — file permision records.
