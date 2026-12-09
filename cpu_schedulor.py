@@ -1,3 +1,34 @@
+def print_gantt_chart(gantt_chart, title):
+    if not gantt_chart:
+        return
+
+    print(f"\n========== {title} ==========")
+
+    widths = [
+        max(len(item["name"]), len(str(item["start"])),
+            len(str(item["end"]))) + 2
+        for item in gantt_chart
+    ]
+
+    print("+" + "+".join("-" * width for width in widths) + "+")
+
+    print("|" + "|".join(
+        item["name"].center(width)
+        for item, width in zip(gantt_chart, widths)
+    ) + "|")
+
+    print("+" + "+".join("-" * width for width in widths) + "+")
+
+    print(str(gantt_chart[0]["start"]), end="")
+
+    for item, width in zip(gantt_chart, widths):
+        print(" " * (width + 1 - len(str(item["end"]))), end="")
+        print(item["end"], end="")
+
+    print("\n" + "=" * 40)
+
+
+
 def fcfs_schedule(processes):
     if not processes:
         print("No processes available for scheduling.")
