@@ -203,7 +203,8 @@ For Examole: A memory allocation command is handled by the memory-management mod
 </div>
 
 Type help inside MiniOS to see the commands supported by your current implementation.
-**File Management**
+
+**File Management**:
 
 ```
 create <filename>
@@ -211,35 +212,35 @@ write <filename> <content>
 read <filename>
 delete <filename>
 ```
-**Process Management**
+**Process Management**:
 
 ```
 start <name> <burst_time> <priority>
 processes
 stop <name>
 ```
-**Memory Management**
+**Memory Management**:
 
 ```
 memory
 allocate <process> <size>
 free <process>
 ```
-**CPU Scheduling**
+**CPU Scheduling**:
 
 ```
 fcfs
 rr <quantum>
 priority
 ```
-**User Management**
+**User Management**:
 
 ```
 createuser <username> <password>
 users
 login <username> <password>
 ```
-**Disk Management**
+**Disk Management**:
 
 ```
 disk
@@ -247,7 +248,7 @@ diskinfo
 allocate_disk <filename> <size>
 free_disk <filename>
 ```
-**System Monitoring**
+**System Monitoring**:
 
 ```
 system_status
@@ -257,7 +258,7 @@ disk_monitor
 system_statistics
 dashboard
 ```
-**System Utilities**
+**System Utilities**:
 
 ```
 whoami
