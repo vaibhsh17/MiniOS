@@ -77,20 +77,7 @@ def fcfs_schedule(processes):
     print(f"Average Waiting Time: {total_wt / count:.2f} ms")
     print(f"Average Turnaround Time: {total_tat / count:.2f} ms")
 
-    # Gantt Chart
-    print("\n========== FCFS GANTT CHART ==========")
-
-    for item in gantt_chart:
-        print(f"| {item['name']} ", end="")
-
-    print("|")
-
-    print(gantt_chart[0]["start"], end="")
-
-    for item in gantt_chart:
-        print(f"\t{item['end']}", end="")
-
-    print("\n======================================")
+    print_gantt_chart(gantt_chart, "FCFS GANTT CHART")
 
 
 def round_robin_schedule(processes, quantum):
@@ -168,18 +155,7 @@ def round_robin_schedule(processes, quantum):
     print(f"Total CPU Time: {total_time} ms")
 
     # Gantt Chart
-    print("\n======= ROUND ROBIN GANTT CHART =======")
-
-    for item in gantt_chart:
-        print(f"| {item['name']} ", end="")
-
-    print("|")
-    print(gantt_chart[0]["start"], end="")
-
-    for item in gantt_chart:
-        print(f"\t{item['end']}", end="")
-
-    print("\n=======================================")
+    print_gantt_chart(gantt_chart, "ROUND ROBIN GANTT CHART")
     
 def priority_schedule(processes):
     if not processes:
@@ -237,21 +213,7 @@ def priority_schedule(processes):
     print(f"Total CPU Time: {current_time} ms")
 
     # Gantt Chart
-    print("\n========== PRIORITY GANTT CHART ==========\n")
-
-    print("|", end=" ")
-
-    for item in gantt_chart:
-        print(f"{item['name']} |", end=" ")
-
-    print()
-
-    print("0", end="")
-
-    for item in gantt_chart:
-        print(f"{' ' * (len(item['name']) + 2)}{item['end']}", end="")
-
-    print("\n\n==========================================")
+    print_gantt_chart(gantt_chart, "PRIORITY GANTT CHART")
 
 
 def compare_scheduling(processes, quantom):
