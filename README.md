@@ -226,14 +226,14 @@ memory
 allocate <process> <size>
 free <process>
 ```
-**CPU Scheduling**:
+4. **CPU Scheduling**:
 
 ```
 fcfs
 rr <quantum>
 priority
 ```
-**User Management**:
+5. **User Management**:
 
 ```
 createuser <username> <password>
