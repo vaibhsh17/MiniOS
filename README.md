@@ -240,7 +240,7 @@ createuser <username> <password>
 users
 login <username> <password>
 ```
-**Disk Management**:
+6. **Disk Management**:
 
 ```
 disk
@@ -248,7 +248,7 @@ diskinfo
 allocate_disk <filename> <size>
 free_disk <filename>
 ```
-**System Monitoring**:
+7. **System Monitoring**:
 
 ```
 system_status
@@ -258,7 +258,7 @@ disk_monitor
 system_statistics
 dashboard
 ```
-**System Utilities**:
+8. **System Utilities**:
 
 ```
 whoami
