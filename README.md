@@ -204,7 +204,7 @@ For Examole: A memory allocation command is handled by the memory-management mod
 
 Type help inside MiniOS to see the commands supported by your current implementation.
 
-**File Management**:
+1. **File Management**:
 
 ```
 create <filename>
@@ -212,14 +212,14 @@ write <filename> <content>
 read <filename>
 delete <filename>
 ```
-**Process Management**:
+2. **Process Management**:
 
 ```
 start <name> <burst_time> <priority>
 processes
 stop <name>
 ```
-**Memory Management**:
+3. **Memory Management**:
 
 ```
 memory
