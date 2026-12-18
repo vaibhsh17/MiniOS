@@ -269,7 +269,7 @@ systeminfo
 clear
 logout
 ```
-**Note**:  Command name and argument formats must match the implementation in main.py. Use help to confirm the commands available in your current version.
+**Note**:  Command name and argument formats must match the implementation in main.py. Use help command to confirm the commands available in your current version.
 
 <div align="center">
 
