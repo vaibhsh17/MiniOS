@@ -144,7 +144,7 @@ MiniOS>
 5. Output: MiniOS displays the result, status or error messages.
 6. Repeat: The shell waits for the next commands.
 
-For Examole: A memory allocation command is handled by the memory-management module, while a disk allocation command is handled by the disk-management module.
+For Example: A memory allocation command is handled by the memory-management module, while a disk allocation command is handled by the disk-management module.
 
 <div align="center">
 
