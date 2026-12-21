@@ -278,16 +278,27 @@ logout
 
 ```
 MiniOS/
-├── main.py
-├── file_manager.py
-├── process_manager.py
-├── memory_manager.py
-├── cpu_schedulor.py
-├── user_manager.py
-├── disk_manager.py
-├── system_monitor.py
+│
+├── .vscode/
+│
+├── MiniOS-Explorer/
+│   ├── index.html
+│   ├── style.css
+│   ├── script.js
+│   └── package.json
+│
 ├── .gitignore
-└── README.md
+├── Makefile
+├── README.md
+├── app.py
+├── cpu_schedulor.py
+├── disk_manager.py
+├── file_manager.py
+├── main.py
+├── memory_manager.py
+├── process_manager.py
+├── system_monitor.py
+└── user_manager.py
 ```
 Module Responsibilities
 
