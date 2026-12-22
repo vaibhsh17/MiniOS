@@ -97,7 +97,7 @@ A simplified view of How a computer system operates:
 ```
 </div>
 
-**Basic Working Process**
+**Basic Working Process**:
 - The user intracts with an application or command interface.
 - The application requests an operation from the operating system.
 - The OS manages access to resources and perform the required work.
@@ -162,7 +162,7 @@ For Example: A memory allocation command is handled by the memory-management mod
    - First Come, First Served (FCFS)
    - Round Robin
    - Priority Scheduling
-  The simulator displays scheduling information and calculated execution time based on the supplied process data.
+  The simulator displays scheduling information and calculated execution time based on the supplied    process data.
 
 5. **User Management**:  Create user account, list users and check login credential through the user-management module.
   
@@ -367,10 +367,3 @@ help
 </div>
 
 - This project is created and maintained by **[Vaibhav](https://github.com/vaibhsh17)**.
-
-<div align="center">
-
-## 🤝 Contribution
-</div>
-
-- Contributors are most welcome to contribute and impove it well.
