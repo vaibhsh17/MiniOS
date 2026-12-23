@@ -105,3 +105,37 @@ This document outlines the high-level structure of RepX. The project follows a l
         \---standard
                 .gitignore
 ```
+
+## 🔍 Overview
+
+/MiniOS-Explorer
+
+Contains the frontend implementation of MiniOS, providing an interactive web-based interface for interacting with the simulator.
+
+index.html – Defines the structure of the web interface.
+
+style.css – Handles interface styling and visual presentation.
+
+script.js – Manages frontend interactions and communication with the backend.
+
+package.json – Maintains frontend package configuration and npm dependencies.
+
+/app.py
+
+Acts as the application backend and integration layer.
+
+Initializes the Flask application.
+
+Serves the MiniOS Explorer interface.
+
+Handles API requests from the frontend.
+
+Connects user commands with the appropriate backend modules.
+
+/main.py
+
+Provides the command-line entry point for MiniOS.
+
+Handles terminal-based user interaction.
+
+Processes commands and invokes relevant system modules.
