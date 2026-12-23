@@ -4,7 +4,6 @@ This document outlines the high-level structure of RepX. The project follows a l
 
 ```
 |   .gitignore
-|   CHANGELOG.md
 |   CONTRIBUTING.md
 |   LICENSE
 |   Makefile
