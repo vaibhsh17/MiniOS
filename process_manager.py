@@ -37,16 +37,16 @@ def list_processes():
 def get_processes():
     return processes.copy()
 
-def stop_process(name):
+def stop_process(pid):
     for process in processes:
-        if process["name"] == name:
+        if process["pid"] == pid:
 
             if process["status"] == "Stopped":
-                print(f"Process '{name}' is already stopped.")
+                print(f"Process '{process['name']}' is already stopped.")
                 return
 
             process["status"] = "Stopped"
-            print(f"Process '{name}' stopped.")
+            print(f"Process '{process['name']}' stopped.")
             return
 
     print("Process not found.")

@@ -127,6 +127,7 @@ def system_statistics(processes):
     print("==============================")
 
 
+
 def monitoring_dashboard(processes):
     total_memory = memory_manager.TOTAL_MEMORY
     used_memory = memory_manager.used_memory
@@ -140,11 +141,6 @@ def monitoring_dashboard(processes):
         memory_usage = (used_memory / total_memory) * 100
     else:
         memory_usage = 0
-
-    if total_disk > 0:
-        disk_usage = (used_disk / total_disk) * 100
-    else:
-        memory_usage > 0
 
     if total_disk > 0:
         disk_usage = (used_disk / total_disk) * 100
