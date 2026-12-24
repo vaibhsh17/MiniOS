@@ -72,13 +72,13 @@ A simplified view of How a computer system operates:
 +-----------------------------+
 |            User             |
 +-----------------------------+
-              |
-              v
+            |
+            v
 +-----------------------------+
 | Applications / User Commands|
 +-----------------------------+
-              |
-              v
+            |
+            v
 +-----------------------------+
 |       Operating System      |
 |                             |
@@ -88,8 +88,8 @@ A simplified view of How a computer system operates:
 |  CPU Scheduling             |
 |  Storage & Security         |
 +-----------------------------+
-              |
-              v
+            |
+            v
 +-----------------------------+
 |           Hardware          |
 | CPU | RAM | Disk | Devices  |
