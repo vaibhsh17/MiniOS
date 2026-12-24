@@ -140,3 +140,12 @@ System Simulation Layer – Implements process, memory, CPU scheduling, disk, an
                                       |
                                MiniOS Simulator
 ```
+
+## 🛠️ Technologies Used
+
+- Python
+- Flask
+- HTML5
+- CSS3
+- JavaScript
+- npm
