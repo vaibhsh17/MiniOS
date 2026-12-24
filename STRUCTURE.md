@@ -106,24 +106,37 @@ Application Layer – Handles command processing, API communication, and integra
 System Simulation Layer – Implements process, memory, CPU scheduling, disk, and file management.
 
 ```
-                 USER
-                   |
-          +--------+--------+
-          |                 |
-      CLI Interface    Web Interface
-       (main.py)     (MiniOS Explorer)
+
+                         USER
                            |
-                      Flask API
-                       (app.py)
-                           |
-                 Command Processing
-                           |
-          +----------------+----------------+
-          |        |       |       |        |
-        Process  Memory   CPU     Disk     File
-        Manager  Manager Scheduler Manager Manager
-          |        |       |       |        |
-          +--------+-------+-------+--------+
-                           |
-                    MiniOS Simulator
+                 +---------+---------+
+                 |                   |
+             CLI Interface      Web Interface
+              (main.py)         (MiniOS Explorer)
+                                      |
+                              +-------+-------+
+                              |       |       |
+                         index.html style.css script.js
+                                      |
+                                  Flask API
+                                   (app.py)
+                                      |
+                              Command Processing
+                                      |
+              +-----------+-----------+-----------+
+              |           |           |           |
+          Process      Memory        CPU         Disk
+          Manager      Manager    Scheduler     Manager
+              |           |           |           |
+              +-----------+-----------+-----------+
+                                      |
+                                 File Manager
+                                      |
+                              Data / Storage Layer
+                                      |
+                    +-----------------+----------------+
+                    |                 |                |
+              disk_storage.json  users.json  file_permissions.json
+                                      |
+                               MiniOS Simulator
 ```
