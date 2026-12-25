@@ -45,7 +45,7 @@ read    - Read data from a file
 delete  - Delete a file
 start   - Start a new process
 processes   - Show running process
-stop    - Stop a process
+stop    - Stop a process using PID
 memory  - Show memory status
 allocate    - Allocate memory to a process
 free    - Free memory from a process
@@ -69,9 +69,15 @@ system_status   - Show overall system status
 process_monitor - Show running process details
 memory_monitor  - Show detailed memory usage
 disk_monitor    - Show detailed disk usage
-system_statics  -  Show system usage statistics
+system_statistics  -  Show system usage statistics
 dashboard   - Show complete system monitoring dashboard
 """)
+
+def get_running_processes():
+    return [
+        process for process in processes
+        if process.get("status") == "Running"
+    ]
 
 def start_minios():
     print("""
@@ -201,10 +207,10 @@ Language: Python
             print("===============================")
 
         elif command == "system_status":
-            system_status(processes)
+            system_status(get_running_processes())
 
         elif command == "process_monitor":
-            process_monitor(processes)
+            process_monitor(get_running_processes())
 
         elif command == "memory_monitor":
             memory_monitor()
@@ -213,10 +219,10 @@ Language: Python
             disk_monitor()
 
         elif command == "system_statistics":
-            system_statistics(processes)
+            system_statistics(get_running_processes())
 
         elif command == "dashboard":
-            monitoring_dashboard(processes)
+            monitoring_dashboard(get_running_processes())
 
         elif command == "read":
             print("Usage: read <filename>")
@@ -261,7 +267,7 @@ Language: Python
             list_processes()
 
         elif command == "schedule":
-            fcfs_schedule(processes)
+            fcfs_schedule(get_running_processes())
 
         elif command.startswith("rr "):
             parts = command.split()
@@ -271,17 +277,26 @@ Language: Python
             else:
                 try:
                     quantum = int(parts[1])
-                    round_robin_schedule(processes, quantum)
+                    round_robin_schedule(get_running_processes(), quantum)
 
                 except ValueError:
                     print("Time quantum must be a number.")
 
         elif command == "priority":
-            priority_schedule(processes)
+            priority_schedule(get_running_processes())
 
         elif command.startswith("stop "):
-            name = command[5:]
-            stop_process(name)
+            parts = command.split()
+
+            if len(parts) != 2:
+                print("Usage: stop <pid>")
+            else:
+                try:
+                    pid = int(parts[1])
+                    stop_process(pid)
+
+                except ValueError:
+                    print("Process ID must be a number.")
 
         elif command == "memory":
             show_memory()

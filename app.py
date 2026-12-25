@@ -69,7 +69,7 @@ def execute_command():
             "info - Show MiniOS information\n"
             "processes - Show running prcesses\n"
             "start <name> <burst_time> <priority> - Start a process\n"
-            "stop <name> - Stop a process\n"
+            "stop <pid> - Stop a process\n"
             "memory - Show memory information\n"
             "create <filename> - Create a file\n"
             "write <filename> <content> - Write content to a file\n"
@@ -85,6 +85,12 @@ def execute_command():
             "rr <quantom> - Run Round Robin Schedling\n"
             "priority - Run Priority Scheduling\n"
             "compare <quantom> - Compare CPU Scheduling Algorithms\n"
+            "status - Show overall system status\n"
+            "process_monitor - Show process monitoring information\n"
+            "memory_monitor - Show memory monitoring information\n"
+            "disk_monitor - Show disk monitoring information\n"
+            "stats - Show system statistics\n"
+            "dashboard  - Show complete monitoring dashboard\n"
         )
 
     elif command == "info":
@@ -227,6 +233,31 @@ def execute_command():
     elif command == "status":
         with redirect_stdout(output):
             system_status(running_processes)
+        result = output.getvalue()
+
+    elif command == "process_monitor":
+        with redirect_stdout(output):
+            process_monitor(running_processes)
+        result = output.getvalue()
+
+    elif command == "memory_monitor":
+        with redirect_stdout(output):
+            memory_monitor()
+        result = output.getvalue()
+
+    elif command == "disk_monitor":
+        with redirect_stdout(output):
+            disk_monitor()
+        result = output.getvalue()
+
+    elif command == "stats":
+        with redirect_stdout(output):
+            system_statistics(running_processes)
+        result = output.getvalue()
+
+    elif command == "dashboard":
+        with redirect_stdout(output):
+            monitoring_dashboard(running_processes)
         result = output.getvalue()
 
     elif parts[0].lower() == "allocate":
