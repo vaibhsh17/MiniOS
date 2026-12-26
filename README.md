@@ -148,14 +148,14 @@ Type 'help' to see commands.
 MiniOS>
 ```
 **Command Execution Flow**:
-1. Start: Run main.py using python.
-2. Input: Enter a command at MiniOS> Prompt.
-3. Processing: MiniOS identifies the command and its arguments.
-4. Module Execution: The relevant Python module performs the requested.
-5. Output: MiniOS displays the result, status or error messages.
-6. Repeat: The shell waits for the next commands.
+1. **Start**: Run main.py using python.
+2. **Input**: Enter a command at MiniOS> Prompt.
+3. **Processing**: MiniOS identifies the command and its arguments.
+4. **Module Execution**: The relevant Python module performs the requested.
+5. **Output**: MiniOS displays the result, status or error messages.
+6. **Repeat**: The shell waits for the next commands.
 
-For Example: A memory allocation command is handled by the memory-management module, while a disk allocation command is handled by the disk-management module.
+**For Example**: A memory allocation command is handled by the memory-management module, while a disk allocation command is handled by the disk-management module.
 
 <div align="center">
 
