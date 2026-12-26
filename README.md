@@ -148,7 +148,7 @@ Type 'help' to see commands.
 MiniOS>
 ```
 **Command Execution Flow**:
-1. Start: Rum main.py using python.
+1. Start: Run main.py using python.
 2. Input: Enter a command at MiniOS> Prompt.
 3. Processing: MiniOS identifies the command and its arguments.
 4. Module Execution: The relevant Python module performs the requested.
@@ -173,7 +173,7 @@ For Example: A memory allocation command is handled by the memory-management mod
    - First Come, First Served (FCFS)
    - Round Robin
    - Priority Scheduling
-  The simulator displays scheduling information and calculated execution time based on the supplied    process data.
+The simulator displays scheduling information and calculated execution time based on the supplied process data.
 
 5. **User Management**:  Create user account, list users and check login credential through the user-management module.
   
