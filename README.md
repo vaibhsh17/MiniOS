@@ -64,37 +64,51 @@ The main purpose of an operating system is to make  a computer easier and safer 
 
 ## ⚙️ How does an Operating system Works?
 </div>
-A simplified view of How a computer system operates:
+A simplified view of how a computer system operates:
 
 ```
-+-----------------------------+
-|            User             |
-+-----------------------------+
-              |
-              v
-+-----------------------------+
-| Applications / User Commands|
-+-----------------------------+
-              |
-              v
-+-----------------------------+
-|       Operating System      |
-|                             |
-|  Process Management         |
-|  Memory Management          |
-|  File Management            |
-|  CPU Scheduling             |
-|  Storage & Security         |
-+-----------------------------+
-              |
-              v
-+-----------------------------+
-|           Hardware          |
-| CPU | RAM | Disk | Devices  |
-+-----------------------------+
++------------------------------------------+
+|                   User                   |
++------------------------------------------+
+                     |
+                     |
+                     v
++------------------------------------------+
+|           Applications / Commands        |
++------------------------------------------+
+                     |
+                     |
+                     v
++------------------------------------------+
+|              Operating System            |
+|                                          |
+|  +------------------------------------+  |
+|  |        Process Management          |  |
+|  +------------------------------------+  |
+|  |         Memory Management          |  |
+|  +------------------------------------+  |
+|  |          File Management           |  |
+|  +------------------------------------+  |
+|  |           CPU Scheduling            |  |
+|  +------------------------------------+  |
+|  |           Disk Management           |  |
+|  +------------------------------------+  |
+|  |           User Management           |  |
+|  +------------------------------------+  |
+|  |          System Monitoring          |  |
+|  +------------------------------------+  |
++------------------------------------------+
+                     |
+                     |
+                     v
++------------------------------------------+
+|                 Hardware                 |
+|                                          |
+|           CPU | RAM | Disk | Devices     |
++------------------------------------------+
 ```
 
-**Basic Working Process**
+**Basic Working Process**:
 - The user intracts with an application or command interface.
 - The application requests an operation from the operating system.
 - The OS manages access to resources and perform the required work.
@@ -103,9 +117,12 @@ A simplified view of How a computer system operates:
 
 This is a simplified model; actual operating system use mechanism such as system calls, kernal services, intrrupts, device drivers and hardware protection.
 
-## 🚀 What is MiniOS?
+<div align="center">
 
-MiniOS is a command-line-based educational project implemented in Python.
+## 🚀 What is MiniOS?
+</div>
+
+**MiniOS is a command-line-based educational project implemented in Python**.
 
 Its purpose is to simulate selected operating system concepts so user can explore how resource management
 and common system operations work.
@@ -131,14 +148,14 @@ Type 'help' to see commands.
 MiniOS>
 ```
 **Command Execution Flow**:
-1. Start: Rum main.py using python.
-2. Input: Enter a command at MiniOS> Prompt.
-3. Processing: MiniOS identifies the command and its arguments.
-4. Module Execution: The relevant Python module performs the requested.
-5. Output: MiniOS displays the result, status or error messages.
-6. Repeat: The shell waits for the next commands.
+1. **Start**: Run main.py using python.
+2. **Input**: Enter a command at MiniOS> Prompt.
+3. **Processing**: MiniOS identifies the command and its arguments.
+4. **Module Execution**: The relevant Python module performs the requested.
+5. **Output**: MiniOS displays the result, status or error messages.
+6. **Repeat**: The shell waits for the next commands.
 
-For Examole: A memory allocation command is handled by the memory-management module, while a disk allocation command is handled by the disk-management module.
+**For Example**: A memory allocation command is handled by the memory-management module, while a disk allocation command is handled by the disk-management module.
 
 <div align="center">
 
@@ -156,7 +173,7 @@ For Examole: A memory allocation command is handled by the memory-management mod
    - First Come, First Served (FCFS)
    - Round Robin
    - Priority Scheduling
-  The simulator displays scheduling information and calculated execution time based on the supplied process data.
+The simulator displays scheduling information and calculated execution time based on the supplied process data.
 
 5. **User Management**:  Create user account, list users and check login credential through the user-management module.
   
@@ -197,7 +214,8 @@ For Examole: A memory allocation command is handled by the memory-management mod
 </div>
 
 Type help inside MiniOS to see the commands supported by your current implementation.
-**File Management**
+
+1. **File Management**:
 
 ```
 create <filename>
@@ -205,35 +223,35 @@ write <filename> <content>
 read <filename>
 delete <filename>
 ```
-**Process Management**
+2. **Process Management**:
 
 ```
 start <name> <burst_time> <priority>
 processes
 stop <name>
 ```
-**Memory Management**
+3. **Memory Management**:
 
 ```
 memory
 allocate <process> <size>
 free <process>
 ```
-**CPU Scheduling**
+4. **CPU Scheduling**:
 
 ```
 fcfs
 rr <quantum>
 priority
 ```
-**User Management**
+5. **User Management**:
 
 ```
 createuser <username> <password>
 users
 login <username> <password>
 ```
-**Disk Management**
+6. **Disk Management**:
 
 ```
 disk
@@ -241,7 +259,7 @@ diskinfo
 allocate_disk <filename> <size>
 free_disk <filename>
 ```
-**System Monitoring**
+7. **System Monitoring**:
 
 ```
 system_status
@@ -251,7 +269,7 @@ disk_monitor
 system_statistics
 dashboard
 ```
-**System Utilities**
+8. **System Utilities**:
 
 ```
 whoami
@@ -262,7 +280,7 @@ systeminfo
 clear
 logout
 ```
-**Note**:  Command name and argument formats must match the implementation in main.py. Use help to confirm the commands available in your current version.
+**Note**:  Command name and argument formats must match the implementation in main.py. Use help command to confirm the commands available in your current version.
 
 <div align="center">
 
@@ -271,16 +289,27 @@ logout
 
 ```
 MiniOS/
-├── main.py
-├── file_manager.py
-├── process_manager.py
-├── memory_manager.py
-├── cpu_schedulor.py
-├── user_manager.py
-├── disk_manager.py
-├── system_monitor.py
+│
+├── .vscode/
+│
+├── MiniOS-Explorer/
+│   ├── index.html
+│   ├── style.css
+│   ├── script.js
+│   └── package.json
+│
 ├── .gitignore
-└── README.md
+├── Makefile
+├── README.md
+├── app.py
+├── cpu_schedulor.py
+├── disk_manager.py
+├── file_manager.py
+├── main.py
+├── memory_manager.py
+├── process_manager.py
+├── system_monitor.py
+└── user_manager.py
 ```
 Module Responsibilities
 
@@ -322,6 +351,7 @@ help
 
 ## 💾 Persistence
 </div>
+
 - MiniOS stores selected information in JSON files.
    - users.json — user account data.
    - file_permissions.json — file permision records.
@@ -348,10 +378,3 @@ help
 </div>
 
 - This project is created and maintained by **[Vaibhav](https://github.com/vaibhsh17)**.
-
-<div align="center">
-
-## 🤝 Contribution
-</div>
-
-- Contributors are most welcome to contribute and impove it well.
