@@ -258,7 +258,7 @@ Language: Python
                     burst_time = int(parts[2])
                     priority = int(parts[3])
 
-                    start_process(name, burst_time, priority)
+                    start_process(name, burst_time, priority, current_user)
 
                 except ValueError:
                     print("Burst time and priority must be numbers.")
@@ -293,7 +293,11 @@ Language: Python
             else:
                 try:
                     pid = int(parts[1])
-                    stop_process(pid)
+                    stop_process(
+                        pid,
+                        current_user,
+                        get_user_role(current_user)
+                        )
 
                 except ValueError:
                     print("Process ID must be a number.")
