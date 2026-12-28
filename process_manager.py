@@ -1,5 +1,8 @@
+from memory_manager import allocated_memory, free_memory
+
 processes = []
 next_pid = 1
+
 
 def start_process(name, burst_time, priority):
     global next_pid
@@ -16,11 +19,12 @@ def start_process(name, burst_time, priority):
 
     print(
         f"Process '{name}' started "
-        f"with burst time {burst_time} ms"
+        f"with burst time {burst_time} ms "
         f"and priority {priority}."
     )
 
     next_pid += 1
+
 
 def list_processes():
     if not processes:
@@ -34,8 +38,10 @@ def list_processes():
             f"{process['status']}"
         )
 
+
 def get_processes():
     return processes.copy()
+
 
 def stop_process(pid):
     for process in processes:
@@ -46,7 +52,13 @@ def stop_process(pid):
                 return
 
             process["status"] = "Stopped"
+
             print(f"Process '{process['name']}' stopped.")
+
+            # Release allocated memory
+            if process["name"] in allocated_memory:
+                free_memory(process["name"])
+
             return
 
     print("Process not found.")
