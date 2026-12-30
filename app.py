@@ -9,10 +9,18 @@ from cpu_schedulor import (
     priority_schedule,
     compare_scheduling
 )
-from memory_manager import show_memory
+from memory_manager import show_memory, allocate_memory, free_memory
 from file_manager import create_file, write_file, read_file, delete_file
 from disk_manager import show_disk, disk_info, allocate_disk, free_disk_space
 import os
+from system_monitor import (
+    system_status,
+    process_monitor,
+    memory_monitor,
+    disk_monitor,
+    system_statistics,
+    monitoring_dashboard
+)
 
 app = Flask(
      __name__,
@@ -49,6 +57,11 @@ def execute_command():
 
     output = StringIO()
 
+    running_processes = [
+        process for process in get_processes()
+        if process.get("status") == "Running"
+    ]
+
     if command == "help":
         result = (
             "Available commands:\n"
@@ -56,7 +69,7 @@ def execute_command():
             "info - Show MiniOS information\n"
             "processes - Show running prcesses\n"
             "start <name> <burst_time> <priority> - Start a process\n"
-            "stop <name> - Stop a process\n"
+            "stop <pid> - Stop a process\n"
             "memory - Show memory information\n"
             "create <filename> - Create a file\n"
             "write <filename> <content> - Write content to a file\n"
@@ -65,11 +78,19 @@ def execute_command():
             "disk - Show disk status\n"
             "diskinfo - Show disk information\n"
             "allocate_disk <filename> <size> - Allocate disk space\n"
+            "allocate <process_name> <size> - Allocate memory to a process\n"
+            "free <process_name> - Free alocated memory\n"
             "free_disk <filename> - Free allocated disk space\n"
             "fcfs - Run First Come First served scheduling\n"
             "rr <quantom> - Run Round Robin Schedling\n"
             "priority - Run Priority Scheduling\n"
             "compare <quantom> - Compare CPU Scheduling Algorithms\n"
+            "status - Show overall system status\n"
+            "process_monitor - Show process monitoring information\n"
+            "memory_monitor - Show memory monitoring information\n"
+            "disk_monitor - Show disk monitoring information\n"
+            "stats - Show system statistics\n"
+            "dashboard  - Show complete monitoring dashboard\n"
         )
 
     elif command == "info":
@@ -101,20 +122,25 @@ def execute_command():
 
     elif parts[0].lower() == "stop":
         if len(parts) < 2:
-            result = "Usage: stop <process_name>"
+            result = "Usage: stop <pid>"
         else:
-            name = " ".join(parts[1:])
+            try:
+                pid = int(parts[1])
 
-            with redirect_stdout(output):
-                stop_process(name)
 
-            result = output.getvalue() or f"stop command sent for `{name}`."
+                with redirect_stdout(output):
+                    stop_process(pid)
+
+                result = output.getvalue()
+
+            except ValueError:
+                result = "Process ID must be a number"
 
     elif command == "fcfs":
         processes = get_processes()
 
         with redirect_stdout(output):
-            fcfs_schedule(processes)
+            fcfs_schedule(running_processes)
 
         result = output.getvalue()
 
@@ -124,7 +150,7 @@ def execute_command():
         else:
             try:
                 quantom = int(parts[1])
-                processes = get_processes()
+                processes = running_processes
 
                 with redirect_stdout(output):
                     round_robin_schedule(processes, quantom)
@@ -135,10 +161,8 @@ def execute_command():
                 result = "Quantom must be a number."
 
     elif command == "priority":
-        processes = get_processes()
-
         with redirect_stdout(output):
-            priority_schedule(processes)
+            priority_schedule(running_processes)
 
         result = output.getvalue()
 
@@ -206,6 +230,63 @@ def execute_command():
             show_memory()
         result = output.getvalue() or "No memory information available."
 
+    elif command == "status":
+        with redirect_stdout(output):
+            system_status(running_processes)
+        result = output.getvalue()
+
+    elif command == "process_monitor":
+        with redirect_stdout(output):
+            process_monitor(running_processes)
+        result = output.getvalue()
+
+    elif command == "memory_monitor":
+        with redirect_stdout(output):
+            memory_monitor()
+        result = output.getvalue()
+
+    elif command == "disk_monitor":
+        with redirect_stdout(output):
+            disk_monitor()
+        result = output.getvalue()
+
+    elif command == "stats":
+        with redirect_stdout(output):
+            system_statistics(running_processes)
+        result = output.getvalue()
+
+    elif command == "dashboard":
+        with redirect_stdout(output):
+            monitoring_dashboard(running_processes)
+        result = output.getvalue()
+
+    elif parts[0].lower() == "allocate":
+        if len(parts) != 3:
+            result = "Usage: allocate <process_name> <size>"
+        else:
+            try:
+                process_name = parts[1]
+                size = int(parts[2])
+
+                with redirect_stdout(output):
+                    allocate_memory(process_name, size)
+
+                result = output.getvalue()
+
+            except ValueError:
+                result = "Memory size must be a number."
+
+    elif parts[0].lower() == "free":
+        if len(parts) != 2:
+            result = "Usage: free <process_name>"
+        else:
+            process_name = parts[1]
+
+            with redirect_stdout(output):
+                free_memory(process_name)
+
+            result = output.getvalue()
+
     elif command == "disk":
         with redirect_stdout(output):
             show_disk()
@@ -258,7 +339,7 @@ def execute_command():
                 quantum = int(parts[1])
 
                 with redirect_stdout(output):
-                    compare_scheduling(get_processes(), quantum)
+                    compare_scheduling(running_processes, quantum)
 
                 result = output.getvalue()
 

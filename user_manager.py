@@ -5,7 +5,6 @@ USER_FILE = "users.json"
 
 users = []
 
-
 def load_users():
     global users
 
@@ -15,11 +14,9 @@ def load_users():
     else:
         users = []
 
-
 def save_users():
     with open(USER_FILE, "w") as file:
         json.dump(users, file, indent=4)
-
 
 def create_user(username, password, role="user"):
     for user in users:
@@ -27,13 +24,11 @@ def create_user(username, password, role="user"):
             print("User already exists.")
             return
 
-
     user = {
         "username": username,
         "password": password,
         "role": role
     }
-
 
     users.append(user)
     save_users()
@@ -51,17 +46,14 @@ def list_users():
     for user in users:
         print(f"{user['username']}\t\t{user['role']}")
 
-
 def login_user(username, password):
     for user in users:
         if user["username"] == username and user["password"] == password:
             print(f"Login successful. Welcome, {username}!")
             return True
 
-
     print("Invalid username or password.")
     return False
-
 
 def get_user_role(username):
     for user in users:

@@ -1,3 +1,4 @@
+
 import json
 import os
 
@@ -5,25 +6,7 @@ TOTAL_DISK = 10240
 used_disk = 0
 
 DISK_FILE = "disk_storage.json"
-
 disk_allocations = {}
-
-def load_disk():
-    global disk_allocations
-    global used_disk
-
-    if os.path.exists(DISK_FILE):
-        with open(DISK_FILE, "r") as file:
-            disk_allocations = json.load(file)
-
-        used_disk = sum(disk_allocations.values())
-    else:
-        disk_allocations = {}
-        used_disk = 0
-
-def save_disk():
-    with open(DISK_FILE, "w") as file:
-        json.dump(disk_allocations, file, indent=4)
 
 
 def load_disk():

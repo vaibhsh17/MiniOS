@@ -1,6 +1,8 @@
 import os
 import json
 
+from disk_manager import free_disk_space
+
 PERMISSION_FILE = "file_permissions.json"
 
 file_permissions = {}
@@ -15,9 +17,11 @@ def load_permissions():
     else:
         file_permissions = {}
 
+
 def save_permissions():
     with open(PERMISSION_FILE, "w") as file:
         json.dump(file_permissions, file, indent=4)
+
 
 def create_file(filename, owner="admin"):
     if os.path.exists(filename):
@@ -54,6 +58,7 @@ def check_permissions(filename, username, action):
         return permission[action]
 
     return False
+
 
 def write_file(filename, content, username="admin"):
     if not os.path.exists(filename):
@@ -100,6 +105,8 @@ def delete_file(filename, username="admin"):
         del file_permissions[filename]
 
     save_permissions()
+
+    free_disk_space(filename)
 
     print("File deleted successfully.")
 
