@@ -124,12 +124,12 @@ This is a simplified model; actual operating system use mechanism such as system
 
 **MiniOS is a command-line-based educational project implemented in Python**.
 
-Its purpose is to simulate selected operating system concepts so user can explore how resource management
+- Its purpose is to simulate selected operating system concepts so user can explore how resource management
 and common system operations work.
 
-MiniOS provides commands for managing virtual processes, memory allocations, file-permissions, disk allocations, and system monitoring.
+- MiniOS provides commands for managing virtual processes, memory allocations, file-permissions, disk allocations, and system monitoring.
 
-It is intended for learning, experimentation and understanding basic OS concepts-not for replacing a real operating system.
+- It is intended for learning, experimentation and understanding basic OS concepts-not for replacing a real operating system.
 
 <div align="center">
 
