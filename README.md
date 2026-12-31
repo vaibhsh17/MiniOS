@@ -46,7 +46,7 @@
 ## 🎯Purpose of an Operating System
 </div>
 
-The main purpose of an operating system is to make  a computer easier and safer to use while managing its hardware and software resources efficiently.
+The main purpose of an operating system is to make a computer easier and safer to use while managing its hardware and software resources efficiently.
 
 > Without an operating system, applications would need to handle how many low-level hardware operations themselves.
 
@@ -64,7 +64,7 @@ The main purpose of an operating system is to make  a computer easier and safer 
 
 ## ⚙️ How does an Operating system Works?
 </div>
-A simplified view of how a computer system operates:
+A simplified view how a computer system operates.
 
 ```
 +------------------------------------------+
@@ -136,7 +136,7 @@ and common system operations work.
 ## 🔄 How MiniOS Works
 </div>
 
-MiniOS starts through its Python entry point main.py, which displays a welcome message and accepts command through an interactive command-line shell.
+- MiniOS starts through its Python entry point main.py, which displays a welcome message and accepts command through an interactive command-line shell.
 
 ```
 ================================
