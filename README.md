@@ -374,7 +374,7 @@ help
 
 <div align="center">
 
-## Purpose to make this project
+## 💬 Purpose to make this project
 </div>
 
 <div align="center">
