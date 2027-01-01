@@ -40,7 +40,11 @@ It demonstrates how an operating system manages processes, memory, files, disk s
 
 </div>
 
+<<<<<<< HEAD
 An Operating System (OS) is system software that acts as an interface between the user and computer hardware. It manages hardware and software resources and provides an environment in which application programs can run.
+=======
+The main purpose of an operating system is to make a computer easier and safer to use while managing its hardware and software resources efficiently.
+>>>>>>> d2f18138f18547d2338bb2e399729a24490a19d4
 
 **Examples of Operating Systems:**
 - Windows
@@ -87,10 +91,14 @@ An operating system acts as a bridge between users, applications, and computer h
 ## How Does an Operating System Work?
 
 </div>
+<<<<<<< HEAD
 
 An operating system manages communication between users, applications, and computer hardware.
 
 A simplified view of how a computer system operates:
+=======
+A simplified view how a computer system operates.
+>>>>>>> d2f18138f18547d2338bb2e399729a24490a19d4
 
 ```text
 +------------------------------------------+
@@ -166,6 +174,7 @@ The project is designed for students and beginners who want to understand operat
 
 MiniOS provides two ways to interact with the simulator: the command-line interface and the web-based explorer.
 
+<<<<<<< HEAD
 ### 1. Command-Line Interface
 
 The CLI starts through the `main.py` entry point. It displays a welcome message and accepts commands through an interactive shell.
@@ -193,6 +202,14 @@ The web interface starts through `app.py`, which uses Flask to provide browser-b
 6. **Output:** The browser displays the command result.
 
 Both interfaces allow users to explore the simulator, while the web explorer also provides a visual way to understand the project.
+=======
+- Its purpose is to simulate selected operating system concepts so user can explore how resource management
+and common system operations work.
+
+- MiniOS provides commands for managing virtual processes, memory allocations, file-permissions, disk allocations, and system monitoring.
+
+- It is intended for learning, experimentation and understanding basic OS concepts-not for replacing a real operating system.
+>>>>>>> d2f18138f18547d2338bb2e399729a24490a19d4
 
 <div align="center">
 
@@ -200,9 +217,13 @@ Both interfaces allow users to explore the simulator, while the web explorer als
 
 </div>
 
+<<<<<<< HEAD
 ### 1. File Management
 - Create, read, write, and delete files.
 - Manage file access through basic permissions.
+=======
+- MiniOS starts through its Python entry point main.py, which displays a welcome message and accepts command through an interactive command-line shell.
+>>>>>>> d2f18138f18547d2338bb2e399729a24490a19d4
 
 ### 2. Process Management
 - Start and manage simulated processes.
@@ -563,4 +584,33 @@ Possible future improvements include:
 
 - GitHub: [vaibhsh17](https://github.com/vaibhsh17)
 
+<<<<<<< HEAD
 MiniOS is an educational project developed to explore and demonstrate fundamental operating system concepts through Python and web technologies.
+=======
+> These files are generated locally as the application runs and are excluded from version control through `.gitignore`.
+
+<div align="center">
+
+## 🎓 Learning Objectives
+</div>
+
+- Understanding the responisibilities of an operating system.
+- Organizing a Python project into seperate modules.
+- Working with functions, dictionaries, lists and file operations.
+- Implementing command parsing and input validation.
+- Simulating process, memory and disk resource management.
+- Understanding basic scheduling algorithms.
+- Persisting application data using JSON.
+
+<div align="center">
+
+## 💬 Purpose to make this project
+</div>
+
+<div align="center">
+
+## 👨‍💻 Owner
+</div>
+
+- This project is created and maintained by **[Vaibhav](https://github.com/vaibhsh17)**.
+>>>>>>> d2f18138f18547d2338bb2e399729a24490a19d4
